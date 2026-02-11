@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar">
 <head>
@@ -6,45 +7,84 @@
 <title>إسراء ❤️</title>
 
 <style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #ff4e73, #ff9a9e);
-    overflow: hidden;
-    direction: rtl;
-    text-align: center;
-    color: white;
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff4e73,#ff9a9e);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+    text-align:center;
+    direction:rtl;
 }
 
-#lockScreen {
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    background: #ff4e73;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 10;
+#lockScreen{
+    position:fixed;
+    inset:0;
+    background:#ff4e73;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
 }
 
-input {
-    padding: 10px;
-    border-radius: 20px;
-    border: none;
-    text-align: center;
-    margin-top: 10px;
+input{
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    margin-top:10px;
+    font-size:16px;
 }
 
-button {
-    margin-top: 15px;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 20px;
-    background: white;
-    color: #ff4e73;
-    cursor: pointer;
+button{
+    padding:10px 20px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background:white;
+    color:#ff4e73;
+    font-weight:bold;
+    cursor:pointer;
 }
 
-.container {
-    padding-top: 80px
+#content{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="lockScreen">
+    <h2>اكتب كلمة السر 💖</h2>
+    <input type="password" id="pass" placeholder="كلمة السر">
+    <button onclick="check()">دخول</button>
+</div>
+
+<div id="content">
+    <h1>بداية حكايتنا 💕</h1>
+    <h2>إسراء ❤️</h2>
+    <p id="counter"></p>
+</div>
+
+<script>
+function check(){
+    if(document.getElementById("pass").value === "love"){
+        document.getElementById("lockScreen").style.display="none";
+        document.getElementById("content").style.display="block";
+    }else{
+        alert("غلط 😅");
+    }
+}
+
+let startDate = new Date("2024-12-08");
+let now = new Date();
+let diff = Math.floor((now - startDate) / (1000*60*60*24));
+document.getElementById("counter").innerHTML =
+"عدى " + diff + " يوم على بداية حكايتنا 💞";
+</script>
+
+</body>
+</html>
